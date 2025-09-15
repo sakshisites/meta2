@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBeta Technology Meta Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        .loading-spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .terminal-output {
+            background-color: #1a1a1a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                SBeta Technology Meta Generator
+            </h1>
+            <p class="text-lg text-blue-600 font-medium mb-1">built by Sakshi</p>
+            <p class="text-gray-600 italic">Smart SERP-driven SEO made simple</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Generate Your Meta Tags</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Primary Keyword/Intent *
+                    </label>
+                    <input
+                        type="text"
+                        id="keyword"
+                        placeholder="e.g., digital marketing, web development, SEO tips"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Page Type
+                    </label>
+                    <select
+                        id="pageType"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                        <option value="blog-post">Blog Post</option>
+                        <option value="landing-page">Landing Page</option>
+                        <option value="product-page">Product Page</option>
+                        <option value="service-page">Service Page</option>
+                        <option value="category-page">Category Page</option>
+                        <option value="homepage">Homepage</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Desired Outcome
+                    </label>
+                    <input
+                        type="text"
+                        id="desiredOutcome"
+                        placeholder="e.g., increased sales, better rankings"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Unique Value Prop
+                    </label>
+                    <input
+                        type="text"
+                        id="uniqueValueProp"
+                        placeholder="e.g., proven results, expert guidance"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Geographic Location
+                    </label>
+                    <input
+                        type="text"
+                        id="geo"
+                        placeholder="e.g., New York, USA, London"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="text-center">
+                <button
+                    id="generateBtn"
+                    onclick="generateMeta()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 flex items-center justify-center mx-auto"
+                >
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Generate Meta Tags
+                </button>
+            </div>
+        </div>
+
+        <!-- Formula Reference -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
+            <h3 class="text-sm font-semibold text-blue-800 mb-2">Proven Title Formulas Used:</h3>
+            <ul class="text-sm text-blue-700 space-y-1">
+                <li>• How to [accomplish task] with [keyword]</li>
+                <li>• [Keyword]: Tips for [desired outcome]</li>
+                <li>• [Number] easy steps to [benefit] with [keyword]</li>
+                <li>• [Keyword]: Your ultimate guide to [desired outcome]</li>
+                <li>• Top [Number] [keyword] strategies for [current year]</li>
+            </ul>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="bg-white rounded-lg shadow-md p-6 hidden">
+            <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                <h2 class="text-xl font-semibold text-gray-800">Generated Meta Tags</h2>
+                <div class="flex gap-2">
+                    <button
+                        onclick="copyToClipboard()"
+                        class="flex items-center gap-2 px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                    <button
+                        onclick="downloadAsText()"
+                        class="flex items-center gap-2 px-3 py-2 text-sm bg-green-100 hover:bg-green-200 text-green-700 rounded-md transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download TXT
+                    </button>
+                </div>
+            </div>
+            
+            <div class="terminal-output" id="terminalOutput"></div>
+            
+            <div class="mt-4 text-sm text-gray-600">
+                <p>💡 <strong>Pro Tip:</strong> Test these variants using A/B testing to see which performs best for your audience.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12 text-gray-500 text-sm">
+            <p>© 2024 SBeta Technology. Built with ❤️ by Sakshi</p>
+        </div>
+    </div>
+
+    <script>
+        var currentResults = null;
+        
+        var pageTypes = {
+            'blog-post': 'Blog Post',
+            'landing-page': 'Landing Page',
+            'product-page': 'Product Page',
+            'service-page': 'Service Page',
+            'category-page': 'Category Page',
+            'homepage': 'Homepage'
+        };
+
+        function generateRandomNumber() {
+            return Math.floor(Math.random() * 8) + 3;
+        }
+
+        function getCurrentYear() {
+            return new Date().getFullYear();
+        }
+
+        function generateMeta() {
+            var keyword = document.getElementById('keyword').value.trim();
+            if (!keyword) {
+                alert('Please enter a primary keyword');
+                return;
+            }
+
+            var btn = document.getElementById('generateBtn');
+            var originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="loading-spinner"></span>Generating...';
+            btn.disabled = true;
+
+            setTimeout(function() {
+                var pageType = document.getElementById('pageType').value;
+                var desiredOutcome = document.getElementById('desiredOutcome').value || 'success';
+                var uniqueValueProp = document.getElementById('uniqueValueProp').value;
+                var geo = document.getElementById('geo').value;
+                
+                var geoSuffix = geo ? ' in ' + geo : '';
+                var currentYear = getCurrentYear();
+                
+                var variants = [
+                    {
+                        title: 'How to Master ' + keyword + geoSuffix + ' - Complete Guide ' + currentYear,
+                        description: 'Learn proven strategies to excel at ' + keyword + geoSuffix + '. Our comprehensive guide covers everything you need to achieve ' + desiredOutcome + '. Start today!'
+                    },
+                    {
+                        title: keyword + ': ' + generateRandomNumber() + ' Expert Tips for ' + desiredOutcome + geoSuffix,
+                        description: 'Discover professional ' + keyword + ' techniques that deliver results. Get actionable tips to boost your ' + desiredOutcome + geoSuffix + '. Trusted by thousands.'
+                    },
+                    {
+                        title: 'Top ' + generateRandomNumber() + ' ' + keyword + ' Strategies That Work in ' + currentYear,
+                        description: 'Unlock the most effective ' + keyword + ' methods' + geoSuffix + '. Our proven strategies help you achieve ' + desiredOutcome + ' faster. See results in days, not months.'
+                    }
+                ];
+
+                currentResults = {
+                    keyword: keyword,
+                    pageType: pageTypes[pageType],
+                    variants: variants
+                };
+
+                displayResults();
+                
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        function displayResults() {
+            if (!currentResults) return;
+
+            var terminalOutput = document.getElementById('terminalOutput');
+            var resultsSection = document.getElementById('resultsSection');
+            
+            var text = '──────── META PACK ────────\n' +
+                       'Keyword: ' + currentResults.keyword + '\n' +
+                       'Page Type: ' + currentResults.pageType + '\n\n' +
+                       'A) Title: ' + currentResults.variants[0].title + '\n' +
+                       '   Description: ' + currentResults.variants[0].description + '\n\n' +
+                       'B) Title: ' + currentResults.variants[1].title + '\n' +
+                       '   Description: ' + currentResults.variants[1].description + '\n\n' +
+                       'C) Title: ' + currentResults.variants[2].title + '\n' +
+                       '   Description: ' + currentResults.variants[2].description + '\n' +
+                       '──────── end ────────';
+
+            terminalOutput.textContent = text;
+            resultsSection.classList.remove('hidden');
+            
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard() {
+            if (!currentResults) return;
+            
+            var text = '──────── META PACK ────────\n' +
+                       'Keyword: ' + currentResults.keyword + '\n' +
+                       'Page Type: ' + currentResults.pageType + '\n\n' +
+                       'A) Title: ' + currentResults.variants[0].title + '\n' +
+                       '   Description: ' + currentResults.variants[0].description + '\n\n' +
+                       'B) Title: ' + currentResults.variants[1].title + '\n' +
+                       '   Description: ' + currentResults.variants[1].description + '\n\n' +
+                       'C) Title: ' + currentResults.variants[2].title + '\n' +
+                       '   Description: ' + currentResults.variants[2].description + '\n' +
+                       '──────── end ────────';
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    var btn = event.target.closest('button');
+                    var originalContent = btn.innerHTML;
+                    btn.innerHTML = btn.innerHTML.replace('Copy', 'Copied!');
+                    btn.classList.add('bg-green-100', 'text-green-700');
+                    btn.classList.remove('bg-gray-100', 'text-gray-700');
+                    
+                    setTimeout(function() {
+                        btn.innerHTML = originalContent;
+                        btn.classList.remove('bg-green-100', 'text-green-700');
+                        btn.classList.add('bg-gray-100', 'text-gray-700');
+                    }, 2000);
+                }).catch(function() {
+                    alert('Failed to copy to clipboard');
+                });
+            } else {
+                alert('Clipboard not supported in this browser');
+            }
+        }
+
+        function downloadAsText() {
+            if (!currentResults) return;
+            
+            var text = '──────── META PACK ────────\n' +
+                       'Keyword: ' + currentResults.keyword + '\n' +
+                       'Page Type: ' + currentResults.pageType + '\n\n' +
+                       'A) Title: ' + currentResults.variants[0].title + '\n' +
+                       '   Description: ' + currentResults.variants[0].description + '\n\n' +
+                       'B) Title: ' + currentResults.variants[1].title + '\n' +
+                       '   Description: ' + currentResults.variants[1].description + '\n\n' +
+                       'C) Title: ' + currentResults.variants[2].title + '\n' +
+                       '   Description: ' + currentResults.variants[2].description + '\n' +
+                       '──────── end ────────';
+
+            var blob = new Blob([text], { type: 'text/plain' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'meta-pack-' + currentResults.keyword.replace(/\s+/g, '-') + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('keyword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateMeta();
+            }
+        });
+    </script>
+</body>
+</html>
